@@ -20,6 +20,8 @@ local flattened_user_id = luatexbase.new_whatsit'flattened'
 
 local process_mlist
 
+tex.mathflattenmode = 0
+
 local function process_kernel_field(noad, fieldname, outer_head)
   local kernel = getfield(noad, fieldname)
   if not kernel then return noad, outer_head end
