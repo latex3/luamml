@@ -21,7 +21,7 @@ local struct_prop_gput = token.create'__tag_struct_prop_gput:nnn'
 local mc_begin = token.create'tag_mc_begin:n'
 local mc_end = token.create'tag_mc_end:'
 
-local tagpdfsetup = token.create'tagpdfsetup'
+local tag_attr_new = token.create'tag_attr_new:nn'
 
 local lbrace, rbrace = token.new(string.byte'{', 1), token.new(string.byte'}', 2)
 
@@ -79,8 +79,8 @@ local attributes = setmetatable({}, {__index = function(t, k)
   local attr_name = string.format('luamml_attr_%i', attribute_counter)
   t[k] = attr_name
   tex.runtoks(function()
-    tex.sprint(-2, tagpdfsetup, lbrace, 'role/new-attribute=', lbrace, attr_name, rbrace, lbrace, '/O/NSO/NS ', get_mathml_ns_obj(), ' 0 R')
-    tex.cprint(12, bytes_to_luatex_string(k), rbrace, rbrace)
+    tex.sprint(-2, tag_attr_new, lbrace, attr_name, rbrace, lbrace, '/O/NSO/NS ', get_mathml_ns_obj(), ' 0 R')
+    tex.cprint(12, bytes_to_luatex_string(k), rbrace)
   end)
   return attr_name
 end})

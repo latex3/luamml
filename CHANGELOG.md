@@ -5,6 +5,11 @@ All notable changes to the `luamml` package since the
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 this project uses date-based 'snapshot' version identifiers.
 
+## [2026-12-23]
+ ### Fixed
+  * use `\tag_attr_new:nn` instead of `\tagpdfsetup` in structelemwriter to avoid
+    problems if the command is run while tagging is suspended (e.g. at page breaks).
+
 ## [2026-10-30]
  ### Fixed
   * Use correct name for columnspan
