@@ -73,7 +73,7 @@ end
     Two argument \RegisterFamilyMapping{<family>}{<encoding>}
     Example usage: \RegisterFamilyMapping\symsymbols{oms}
     The mappings are defined in luamml-legacy-mappings.lua.
-    Currently only oml, oms, omx known.
+    Currently only ot1, oml, oms, omx known.
     The remapping function register_family is in luamml-convert (=register_remap)
     TODO: document in luamml.dtx
 --]]
