@@ -5,10 +5,19 @@ All notable changes to the `luamml` package since the
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 this project uses date-based 'snapshot' version identifiers.
 
-## [2026-12-23]
+## [2026-12-24]
  ### Fixed
   * use `\tag_attr_new:nn` instead of `\tagpdfsetup` in structelemwriter to avoid
     problems if the command is run while tagging is suspended (e.g. at page breaks).
+  * Avoid loosing node attributes in some places.
+
+ ### Changed
+  * Allow luamml-mathflatten.lua to be used purely by loading the Lua module without TeX side code.
+
+ ### Added
+  * Add \luamml_gset_setting:nn to customize flattening behavior.
+  * Tag equation numbers in multline.
+  * Added Unicode mapping table for OT1 fonts.
 
 ## [2026-10-30]
  ### Fixed
